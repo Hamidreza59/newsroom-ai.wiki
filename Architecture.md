@@ -85,7 +85,7 @@ Badges 1-4 and 15 in the system overview.
 
 Numbered steps match the badges in the diagram.
 
-1. hamid pushes a feature branch and opens a pull request.
+1. The maintainer pushes a feature branch and opens a pull request.
 2. **Pull request checks** run, path-filtered:
 
 - `python`: pytest and ruff
@@ -99,7 +99,7 @@ Numbered steps match the badges in the diagram.
 - If the site changed (web, api, mcp, shared packages, `deploy/`): build and push `web`, `api`, `mcp` to ECR tagged with the commit SHA and `latest`, upload `compose.prod.yml` to `s3://<bucket>/deploy/`, then run `AWS-RunShellScript` through SSM Run Command to write the new image tag and restart `newsroom-compose` on the instance.
 - If a pipeline service changed (agents, voice, studio, publisher, youtube): build and push that image. The Fargate task definitions reference `latest`, so the next daily run uses it with no further deploy step.
 
-Steps 4 to 10 in the diagram: (4) the workflow diffs the push and builds images; (5) it assumes the deploy role through GitHub OIDC, so there are no long-lived AWS keys in GitHub; (6) the role pushes to ECR, writes `deploy/*` in S3 and can run one SSM document on one instance; (7) the host pulls images and fetches the compose file; (8) Run Command writes the new image tag and restarts `newsroom-compose`; (9) pipeline tasks pick up `:latest` at the next run; (10) infrastructure changes are applied by hamid with `cdk deploy` from CloudShell.
+Steps 4 to 10 in the diagram: (4) the workflow diffs the push and builds images; (5) it assumes the deploy role through GitHub OIDC, so there are no long-lived AWS keys in GitHub; (6) the role pushes to ECR, writes `deploy/*` in S3 and can run one SSM document on one instance; (7) the host pulls images and fetches the compose file; (8) Run Command writes the new image tag and restarts `newsroom-compose`; (9) pipeline tasks pick up `:latest` at the next run; (10) infrastructure changes are applied by the maintainer with `cdk deploy` from AWS CloudShell.
 
 | What | Deploys automatically on merge | Needs manual `cdk deploy` from CloudShell |
 |---|---|---|

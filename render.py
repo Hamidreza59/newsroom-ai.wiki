@@ -270,7 +270,7 @@ def system_overview() -> None:
     # users
     s.icon(104, 184, "users", ["YouTube", "viewers"])
     s.icon(104, 336, "users", ["Website", "visitors"])
-    s.icon(104, 688, "user", ["hamid", "(admin)"])
+    s.icon(104, 688, "user", ["Maintainer"])
     # cloudflare, github
     s.icon(296, 336, "cloudflare", ["DNS, TLS, CDN", "aeqora.ai"])
     s.icon(296, 688, "github", ["newsroom-ai", "repo + Actions"])
@@ -340,7 +340,7 @@ def system_overview() -> None:
         (7, "pipe", "agents call Bedrock for LLM work; voice calls Polly for speech."),
         (8, "ext", "agents pull news (RSS, Hacker News) and quotes (Yahoo); youtube uploads privately."),
         (9, "pipe", "SNS emails hello@aeqora.ai on success or failure."),
-        (10, "cicd", "hamid works through GitHub: branch, PR, merge."),
+        (10, "cicd", "The maintainer works through GitHub: branch, PR, merge."),
         (11, "cicd", "GitHub Actions assumes the deploy role via OIDC (main branch only, immutable subject)."),
         (12, "cicd", "The role pushes images to ECR and sends the restart command through SSM Run Command."),
         (13, "cicd", "Run Command restarts the Compose stack on the host."),
@@ -480,7 +480,7 @@ def ci_cd() -> None:
     s = Svg(1920, 1200, "newsroom-ai: CI/CD and infrastructure deploy")
     s.header()
 
-    s.icon(96, 184, "user", ["hamid"])
+    s.icon(96, 184, "user", ["Maintainer"])
     s.group(176, 136, 856, 592, "GitHub", tab="github")
     s.icon(296, 184, "github", ["Pull request", "feature branch"])
     s.icon(424, 184, "actions", ["PR checks", "path-filtered"])
@@ -530,7 +530,7 @@ def ci_cd() -> None:
     s.conn([(132, 776), (1124, 776)], "cicd")
 
     flows = [
-        (1, "cicd", "hamid pushes a feature branch and opens a pull request."),
+        (1, "cicd", "The maintainer pushes a feature branch and opens a pull request."),
         (2, "cicd", "PR checks run, path-filtered: python, web (incl. image and favicon check), studio, infra (cdk synth), pipeline-images."),
         (3, "cicd", "Merge to main once the checks are green."),
         (4, "cicd", "The deploy workflow diffs the push, then builds site and/or pipeline images (arm64) tagged :sha and :latest."),
@@ -539,7 +539,7 @@ def ci_cd() -> None:
         (7, "data", "The host pulls images from ECR and fetches compose.prod.yml from S3."),
         (8, "cicd", "SSM Run Command writes the new image tag and restarts the newsroom-compose service."),
         (9, "data", "Pipeline tasks use :latest, so the next daily run picks up new pipeline images; no restart needed."),
-        (10, "cicd", "Infrastructure changes are manual: hamid runs cdk deploy from CloudShell (CI only runs cdk synth)."),
+        (10, "cicd", "Infrastructure changes are manual: the maintainer runs cdk deploy from AWS CloudShell (CI only runs cdk synth)."),
     ]
     end = s.key(32, 920, 1856, flows, cols=2)
     s.legend(end + 24)
