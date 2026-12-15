@@ -9,7 +9,9 @@ newsroom-ai produces **Bits & Bulls**, a daily animated markets, AI, tech and bi
 
 ## System overview
 
-![System overview](system-overview.png)
+[![System overview](system-overview.png)](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/system-overview.svg)
+
+*Click to open full size (SVG) · [PNG](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/system-overview.png)*
 
 [SVG](system-overview.svg)
 
@@ -44,7 +46,9 @@ AWS region is `us-east-1`. The VPC has one AZ and one public subnet, with no NAT
 
 ## Daily pipeline
 
-![Daily pipeline](daily-pipeline.png)
+[![Daily pipeline](daily-pipeline.png)](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/daily-pipeline.svg)
+
+*Click to open full size (SVG) · [PNG](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/daily-pipeline.png)*
 
 [SVG](daily-pipeline.svg)
 
@@ -73,7 +77,9 @@ Badges 1-4 and 15 in the system overview.
 
 ## CI/CD
 
-![CI/CD](ci-cd.png)
+[![CI/CD](ci-cd.png)](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/ci-cd.svg)
+
+*Click to open full size (SVG) · [PNG](https://raw.githubusercontent.com/wiki/Hamidreza59/newsroom-ai/ci-cd.png)*
 
 [SVG](ci-cd.svg)
 
