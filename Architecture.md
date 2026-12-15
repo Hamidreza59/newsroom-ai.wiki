@@ -158,3 +158,11 @@ The AWS Budget is **$25 per month**, with email alerts at 80% actual ($20) and 1
 - **Single instance.** The site runs on one t4g.micro in one AZ; an instance failure means downtime until it is replaced (cheap by design).
 - **Manual infrastructure deploys.** CDK changes are applied from CloudShell, not CI.
 - **Human approval in the cloud.** The LangGraph review gate currently only flags a package; routing the approval through SNS or Slack, durable checkpoints, and a viewer-question segment are open items.
+
+## Regenerating the diagrams
+
+The diagrams are produced by `render.py` in this wiki. Requires `rsvg-convert` (`brew install librsvg`):
+
+```bash
+uv run --native-tls --with diagrams python render.py --repo ~/llm/newsroom-ai
+```
